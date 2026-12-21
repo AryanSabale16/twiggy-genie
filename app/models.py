@@ -61,3 +61,37 @@ class CartItem(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
     dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
     quantity: Mapped[int]
+
+class Confirmation(Base):
+    __tablename__ = "confirmations"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    cart_hash: Mapped[str]
+    total: Mapped[int]
+    high_value: Mapped[bool]
+    expires_at: Mapped[int]
+    used: Mapped[bool] = mapped_column(default=False)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"))
+    total: Mapped[int]
+    eta_minutes: Mapped[int]
+    prep_minutes: Mapped[int]
+    placed_at: Mapped[int]
+    cancelled_at: Mapped[int | None] = mapped_column(default=None)
+
+
+class OrderItem(Base):
+    __tablename__ = "order_items"
+
+    order_id: Mapped[int] = mapped_column(ForeignKey("orders.id"), primary_key=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
+    name: Mapped[str]
+    price: Mapped[int]
+    quantity: Mapped[int]
