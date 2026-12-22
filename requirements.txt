@@ -6,3 +6,4 @@ bcrypt
 pydantic[email]
 python-dotenv
 httpx
+mcp<2
