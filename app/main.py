@@ -32,6 +32,9 @@ async def service_error_handler(request, exc: ServiceError):
     status = 404 if exc.code in NOT_FOUND else 400
     return JSONResponse(status_code=status, content={"error": {"code": exc.code, "message": exc.message}})
 
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 # Last, because a mount at "/" matches every path the routes above did not.
 app.mount("/", mcp_app)

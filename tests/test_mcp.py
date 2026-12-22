@@ -154,3 +154,6 @@ def test_users_cannot_see_each_others_orders(client):
 def test_rest_api_still_works_beside_mcp(client):
     token = new_token(client)
     assert client.get("/api/me", headers={"Authorization": f"Bearer {token}"}).status_code == 200
+
+def test_health_needs_no_login(client):
+    assert client.get("/health").json() == {"status": "ok"}
