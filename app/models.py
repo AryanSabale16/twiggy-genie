@@ -95,3 +95,11 @@ class OrderItem(Base):
     name: Mapped[str]
     price: Mapped[int]
     quantity: Mapped[int]
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    history: Mapped[list] = mapped_column(JSON, default=list)
+    gate: Mapped[dict] = mapped_column(JSON, default=dict)

@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
 from . import auth
-from .api import routes
+from .api import chat, routes
 from .db import Base, engine
 from .mcp_server import build_mcp_app, mcp
 from .services.errors import ServiceError
@@ -25,6 +25,8 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Twiggy", lifespan=lifespan)
 app.include_router(auth.router)
 app.include_router(routes.router)
+app.include_router(routes.router)
+app.include_router(chat.router)
 
 
 @app.exception_handler(ServiceError)
